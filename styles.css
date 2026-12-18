@@ -1,0 +1,79 @@
+:root {
+  --ink:#20231f; --muted:#77796f; --line:#e5dfd2; --paper:#fffdf7;
+  --green:#176b4d; --green-dark:#0e5038; --gold:#d4ad55; --sidebar:#f1eadb; --red:#a33c35;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; min-height:100vh; font-family:"Manrope","Noto Sans Ethiopic",sans-serif; color:var(--ink);
+  background:radial-gradient(circle at 12% 8%,rgba(212,173,85,.16),transparent 20rem),radial-gradient(circle at 92% 88%,rgba(23,107,77,.10),transparent 24rem),#ece8dd;
+}
+.app-shell {
+  width:min(1220px,calc(100% - 48px)); min-height:min(780px,calc(100vh - 48px)); margin:24px auto;
+  display:grid; grid-template-columns:278px 1fr; background:var(--paper); border:1px solid rgba(57,54,44,.10);
+  border-radius:18px; box-shadow:0 28px 80px rgba(61,57,44,.14); overflow:hidden;
+}
+.sidebar { display:flex; flex-direction:column; min-height:780px; padding:38px 30px 26px; background:var(--sidebar); border-right:1px solid rgba(80,72,54,.10); }
+.brand { display:flex; align-items:center; gap:13px; margin-bottom:34px; }
+.brand-mark { width:42px; height:42px; display:grid; grid-template-columns:repeat(3,1fr); gap:3px; transform:rotate(45deg); }
+.brand-mark span { border-radius:2px; }
+.brand-mark span:nth-child(1){background:#1c5c43}.brand-mark span:nth-child(2){background:#efcc62}.brand-mark span:nth-child(3){background:#b44d3e}
+.brand h1 { margin:2px 0 0; font-family:"Noto Sans Ethiopic",serif; font-size:21px; letter-spacing:-.3px; }
+.eyebrow { margin:0; color:var(--muted); font-size:9px; font-weight:700; letter-spacing:1.8px; }
+.today-card { padding:20px 18px; margin-bottom:22px; border:1px solid #ddd4be; border-radius:12px; background:rgba(255,255,255,.55); box-shadow:0 10px 30px rgba(75,66,45,.05); }
+.card-label { margin:0 0 8px; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:1.4px; }
+.today-main { display:flex; align-items:center; gap:12px; }
+.today-main strong { font-family:Georgia,"Noto Sans Ethiopic",serif; font-size:48px; line-height:1; color:var(--green); }
+.today-main div { display:flex; flex-direction:column; }
+.today-main span { font-family:"Noto Sans Ethiopic",sans-serif; font-size:16px; font-weight:700; }
+.today-main small { margin-top:3px; color:var(--muted); }
+.gregorian-date { margin:13px 0 0; padding-top:12px; border-top:1px solid #ddd6c7; color:#66665f; font-size:12px; }
+.month-list { display:grid; grid-template-columns:1fr 1fr; gap:4px 8px; }
+.month-item { border:0; border-radius:8px; padding:9px 8px; background:transparent; color:#696960; text-align:right; font-family:"Noto Sans Ethiopic","Manrope",sans-serif; font-size:12px; cursor:pointer; transition:.18s ease; }
+.month-item:hover { background:rgba(47,101,71,.08); color:var(--green); }
+.month-item.active { background:var(--green); color:white; font-weight:700; box-shadow:0 7px 18px rgba(23,107,77,.16); }
+.sidebar-footer { display:flex; gap:8px; margin-top:auto; }
+.icon-button,.nav-button { display:grid; place-items:center; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; transition:.18s ease; }
+.icon-button { width:40px; height:40px; border-radius:50%; font-size:11px; font-weight:800; }
+.icon-button svg { width:17px; fill:none; stroke:currentColor; stroke-width:1.6; }
+.icon-button:hover,.nav-button:hover { border-color:var(--green); color:var(--green); }
+.calendar-panel { min-width:0; display:grid; grid-template-rows:64px 112px 50px 1fr 72px; padding:0 48px; }
+.profile-header { display:flex; align-items:center; justify-content:flex-end; gap:10px; border-bottom:1px solid var(--line); }
+.profile-avatar { width:38px; height:38px; display:grid; place-items:center; border-radius:50%; background:var(--green); color:white; font-size:11px; font-weight:800; letter-spacing:.5px; }
+.profile-details { display:flex; flex-direction:column; align-items:flex-end; line-height:1.25; }
+.profile-details strong { font-size:12px; }.profile-details span { margin-top:3px; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.4px; }
+.calendar-header { display:grid; grid-template-columns:44px 1fr 44px; align-items:center; border-bottom:1px solid var(--line); }
+.nav-button { width:38px; height:38px; border-radius:50%; justify-self:center; }
+.nav-button svg { width:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.month-heading { text-align:center; }
+.month-heading p { margin:0 0 5px; color:var(--muted); font-size:9px; font-weight:700; letter-spacing:2px; }
+.month-heading h2 { margin:0; font-family:Georgia,"Noto Sans Ethiopic",serif; font-size:36px; font-weight:600; }
+.weekdays { display:grid; grid-template-columns:repeat(7,1fr); align-items:end; padding-bottom:12px; border-bottom:1px solid var(--line); }
+.weekday { color:var(--muted); text-align:center; font-family:"Noto Sans Ethiopic","Manrope",sans-serif; font-size:11px; font-weight:700; }
+.calendar-grid { display:grid; grid-template-columns:repeat(7,1fr); grid-auto-rows:minmax(72px,1fr); }
+.day-cell { position:relative; display:flex; align-items:flex-start; justify-content:center; padding-top:17px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); color:#403f39; font-family:"Noto Sans Ethiopic","Manrope",sans-serif; }
+.day-cell:nth-child(7n){border-right:0}.day-cell.empty { background:linear-gradient(135deg,rgba(231,227,216,.28),transparent); }
+.day-number { width:40px; height:40px; display:grid; place-items:center; border-radius:50%; font-family:Georgia,"Noto Sans Ethiopic",serif; font-size:17px; }
+.day-cell.has-date:hover .day-number { background:rgba(47,101,71,.08); }
+.day-cell.today .day-number { background:var(--green); color:white; box-shadow:0 5px 14px rgba(47,101,71,.22); }
+.day-cell.weekend:not(.today) .day-number { color:var(--red); }
+.day-cell.special-day { background:linear-gradient(180deg,rgba(212,173,85,.08),transparent); }
+.day-cell.special-day .day-number { border:1px solid var(--gold); color:#805e20; }
+.day-cell.special-day.today .day-number { border-color:white; color:white; }
+.special-label { position:absolute; left:8px; right:8px; bottom:8px; overflow:hidden; color:#8a6a2c; font-family:"Noto Sans Ethiopic","Manrope",sans-serif; font-size:8px; line-height:1.25; text-align:center; text-overflow:ellipsis; white-space:nowrap; }
+.gregorian-tiny { position:absolute; right:8px; bottom:7px; color:#aaa79c; font-size:8px; opacity:0; transition:.15s; }
+.day-cell:hover .gregorian-tiny { opacity:1; }
+.calendar-footer { display:flex; align-items:center; justify-content:space-between; }
+.season-indicator { display:flex; align-items:center; gap:10px; }
+.season-dot { width:9px; height:9px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 4px rgba(199,164,91,.14); }
+.season-indicator div,.year-indicator { display:flex; flex-direction:column; }
+.season-indicator small,.year-indicator small { color:var(--muted); font-size:8px; text-transform:uppercase; letter-spacing:1.3px; }
+.season-indicator strong,.year-indicator strong { margin-top:3px; font-family:"Noto Sans Ethiopic",sans-serif; font-size:12px; }
+.year-indicator { text-align:right; }
+@media(max-width:900px){.app-shell{width:calc(100% - 24px);grid-template-columns:210px 1fr}.sidebar{padding-inline:18px}.calendar-panel{padding-inline:28px}}
+@media(max-width:680px){
+  body{background:var(--paper)}.app-shell{width:100%;min-height:100vh;margin:0;grid-template-columns:1fr;border:0}
+  .sidebar{min-height:auto;display:grid;grid-template-columns:1fr auto;align-items:center;padding:16px 18px;border-right:0;border-bottom:1px solid var(--line)}
+  .brand{margin:0}.brand-mark{width:34px;height:34px}.today-card,.month-list{display:none}.sidebar-footer{margin:0}
+  .calendar-panel{min-height:calc(100vh - 84px);grid-template-rows:56px 92px 42px 1fr 58px;padding:0 10px}.profile-header{padding-right:4px}
+  .month-heading h2{font-size:27px}.calendar-grid{grid-auto-rows:minmax(62px,1fr)}.day-cell{padding-top:10px}.day-number{width:34px;height:34px}.gregorian-tiny{display:none}
+}

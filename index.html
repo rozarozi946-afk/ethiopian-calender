@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="am">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3eee4" />
+    <title>የኢትዮጵያ ዘመን አቆጣጠር</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <p class="eyebrow" id="brandEyebrow">ዓመታት እና ወቅቶች</p>
+            <h1 id="brandTitle">ኢትዮጵያ</h1>
+          </div>
+        </div>
+        <section class="today-card">
+          <p class="card-label" id="todayLabel">ዛሬ</p>
+          <div class="today-main">
+            <strong id="todayEthDay">--</strong>
+            <div><span id="todayEthMonth">በመጫን ላይ</span><small id="todayEthYear">----</small></div>
+          </div>
+          <p id="todayGreg" class="gregorian-date">----</p>
+        </section>
+        <nav class="month-list" id="monthList" aria-label="Ethiopian months"></nav>
+        <div class="sidebar-footer">
+          <button class="icon-button" id="languageButton" type="button" aria-label="Switch language"><span id="languageIcon">EN</span></button>
+          <button class="icon-button" id="todayButton" type="button" aria-label="Go to today">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></svg>
+          </button>
+        </div>
+      </aside>
+      <section class="calendar-panel">
+        <div class="profile-header" aria-label="Student information">
+          <div class="profile-avatar">RK</div>
+          <div class="profile-details"><strong>Roza Kasaw</strong><span>ID: 00053/18</span></div>
+        </div>
+        <header class="calendar-header">
+          <button class="nav-button" id="prevMonth" type="button" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <div class="month-heading"><p id="monthYearLabel">ETHIOPIAN YEAR</p><h2 id="monthTitle">Meskerem</h2></div>
+          <button class="nav-button" id="nextMonth" type="button" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+        </header>
+        <div class="weekdays" id="weekdays"></div>
+        <div class="calendar-grid" id="calendarGrid" role="grid"></div>
+        <footer class="calendar-footer">
+          <div class="season-indicator"><span class="season-dot"></span><div><small id="seasonLabel">Season</small><strong id="seasonName">Meskerem</strong></div></div>
+          <div class="year-indicator"><small id="yearNameLabel">Year of grace</small><strong id="evangelistName">Luke</strong></div>
+        </footer>
+      </section>
+    </main>
+    <script src="calendar.js"></script>
+  </body>
+</html>
